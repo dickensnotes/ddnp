@@ -1,4 +1,10 @@
-# Python dependencies for search index builder
-beautifulsoup4
-requests
-pyyaml
+# Python dependencies for the search index builder (createindex-parseannotations.py).
+#
+# pyproject.toml + uv.lock are the source of truth: `uv sync` / `uv run` use them,
+# locally and inside `pnpm run build`. This file is kept only because Vercel's
+# build image detects requirements.txt and installs it before `pnpm run build`.
+# Keep the specifiers below identical to [project].dependencies in pyproject.toml;
+# tests/python-deps.test.js fails if they drift apart.
+beautifulsoup4>=4.15.0
+pyyaml>=6.0.4
+requests>=2.34.2

@@ -244,13 +244,20 @@ Edit `src/components/Header.astro`:
 
 ### Python Dependencies (via uv)
 ```bash
-uv sync  # Installs all dependencies from pyproject.toml
+uv sync  # Installs all dependencies from pyproject.toml / uv.lock into .venv
 ```
 
-Dependencies managed by uv:
+Dependencies managed by uv (declared in `pyproject.toml`, pinned in `uv.lock`):
 - `beautifulsoup4` — HTML parsing for annotations
 - `requests` — Fetching annotations from remote API
 - `pyyaml` — YAML parsing
+
+`pyproject.toml` + `uv.lock` are the source of truth. `requirements.txt` mirrors the same
+specifiers only because Vercel's build image detects it and installs it before
+`pnpm run build`. To add or change a Python dependency:
+1. `uv add <package>` (updates `pyproject.toml` and `uv.lock`; commit both)
+2. Copy the new specifier from `pyproject.toml` into `requirements.txt`
+3. `pnpm test` — `tests/python-deps.test.js` fails if the two lists differ
 
 ### Ruby Dependencies (Legacy — temporary)
 ```bash
