@@ -33,6 +33,14 @@ function relativePath(fullPath, distDir) {
 const DIST_DIR = join(process.cwd(), 'dist');
 let htmlFiles = [];
 
+// Site name appended to page titles by src/components/MainHead.astro
+const SITE_NAME = 'Dickens Notes';
+
+function getTitle(file) {
+  const doc = parse(readFileSync(file, 'utf-8'));
+  return doc.querySelector('title')?.text.trim() ?? '';
+}
+
 beforeAll(() => {
   htmlFiles = getAllHtmlFiles(DIST_DIR).filter(
     (f) => !EXCLUDED_PAGES.some((excluded) => f.endsWith(excluded))
@@ -232,29 +240,30 @@ describe('Page titles', () => {
     expect(missing, `Pages missing <title>:\n${missing.join('\n')}`).toHaveLength(0);
   });
 
-  it('every page title includes "Digital Dickens Notes Project"', () => {
+  it(`every page title ends with the site name "${SITE_NAME}"`, () => {
     const wrong = [];
     for (const file of htmlFiles) {
-      const html = readFileSync(file, 'utf-8');
-      const doc = parse(html);
-      const titleEl = doc.querySelector('title');
-      const text = titleEl?.text.trim() ?? '';
-      if (!text.includes('Digital Dickens Notes Project')) {
+      const text = getTitle(file);
+      if (!text.endsWith(SITE_NAME)) {
         wrong.push(`${relativePath(file, DIST_DIR)}: "${text}"`);
       }
     }
     expect(wrong, `Pages whose title lacks site name:\n${wrong.join('\n')}`).toHaveLength(0);
   });
 
-  it('non-homepage titles are formatted as "Page - Digital Dickens Notes Project"', () => {
+  it(`homepage title is exactly "${SITE_NAME}" (no suffix)`, () => {
+    expect(getTitle(join(DIST_DIR, 'index.html'))).toBe(SITE_NAME);
+  });
+
+  it(`non-homepage titles are formatted as "Page - ${SITE_NAME}"`, () => {
+    const suffix = ` - ${SITE_NAME}`;
     const wrong = [];
     for (const file of htmlFiles) {
       if (file === join(DIST_DIR, 'index.html')) continue; // homepage is exempt
-      const html = readFileSync(file, 'utf-8');
-      const doc = parse(html);
-      const titleEl = doc.querySelector('title');
-      const text = titleEl?.text.trim() ?? '';
-      if (!text.includes(' - Digital Dickens Notes Project')) {
+      const text = getTitle(file);
+      const pageName = text.endsWith(suffix) ? text.slice(0, -suffix.length).trim() : '';
+      // Page name must be present, and must not repeat the site name or suffix
+      if (!pageName || pageName === SITE_NAME || pageName.endsWith(suffix)) {
         wrong.push(`${relativePath(file, DIST_DIR)}: "${text}"`);
       }
     }

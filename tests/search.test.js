@@ -6,9 +6,13 @@ import { readFileSync } from 'fs';
 import { initSearch, search, getAllDocs } from '../src/lib/search.js';
 
 describe('Search Module', () => {
+  // Number of documents in the built index; getAllDocs() should return all of them
+  let expectedDocCount;
+
   beforeAll(async () => {
     // Mock fetch to load the search index from file system
     const indexData = readFileSync('./public/assets/javascript/search-data.json', 'utf-8');
+    expectedDocCount = Object.keys(JSON.parse(indexData).docs).length;
     global.fetch = vi.fn(() =>
       Promise.resolve({
         json: () => Promise.resolve(JSON.parse(indexData)),
@@ -28,7 +32,7 @@ describe('Search Module', () => {
       await initSearch();
       await initSearch();
       const docs = getAllDocs();
-      expect(Object.keys(docs).length).toBe(1121);
+      expect(Object.keys(docs).length).toBe(expectedDocCount);
     });
   });
 
@@ -36,7 +40,7 @@ describe('Search Module', () => {
     it('should return all documents', () => {
       const docs = getAllDocs();
       expect(typeof docs).toBe('object');
-      expect(Object.keys(docs).length).toBe(1121);
+      expect(Object.keys(docs).length).toBe(expectedDocCount);
     });
 
     it('should return documents with correct structure', () => {
