@@ -3,8 +3,11 @@
 // The homepage uses just "Dickens Notes" (no suffix).
 // All other pages get the site name appended automatically below.
 import "../styles/global.scss";
+// Compare titles to SITE_NAME exactly, not with includes(): many page titles
+// contain "Dickens Notes" (e.g. "Search Dickens Notes") and still need the suffix.
+const SITE_NAME = "Dickens Notes";
 const {
-  title = "Dickens Notes",
+  title = SITE_NAME,
   description = "The Dickens Notes project is an exploration of Charles Dickens's Working Notes",
   twitterTitle = "Dickens Notes",
   twitterDescription = "The Dickens Notes project is an exploration of Charles Dickens's Working Notes",
@@ -16,7 +19,7 @@ const {
 <meta charset="UTF-8" />
 <meta name="description" content={description} />
 <meta name="viewport" content="width=device-width" />
-<title>{title.includes("Digital Dickens Notes Project") ? title : `${title} - Dickens Notes`}</title>
+<title>{title === SITE_NAME ? title : `${title} - ${SITE_NAME}`}</title>
 
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
