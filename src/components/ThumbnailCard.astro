@@ -13,8 +13,13 @@
 //
 // Sizes:
 // - "default": 96px thumbnail, 128px from sm up (teaching cards).
-// - "large": 112px thumbnail, 160px from sm up (homepage editions). Source
-//   thumbnails are 320px square, so 160px is the largest that stays sharp at 2x.
+// - "large": 112px thumbnail, 160px from sm up (homepage published editions).
+//   Drops to 128px at lg, where the homepage grid first splits into two
+//   columns and cards are at their narrowest, then returns to 160px at xl.
+//   Source thumbnails are 320px square, so 160px is the largest that stays
+//   sharp at 2x.
+// - "compact": 56px tile (homepage forthcoming editions), so cards without a
+//   manuscript image stay visually secondary to the published ones.
 //
 // Accessibility: the card's heading + description already convey its purpose,
 // so the thumbnail is decorative (alt=""). This mirrors the H67 rationale
@@ -41,10 +46,19 @@ const Tag = href && !forthcoming ? "a" : "div";
 
 // Full class strings (not interpolated) so Tailwind can find them.
 const sizes = {
-  default: { px: 128, box: "h-24 w-24 sm:h-32 sm:w-32" },
-  large: { px: 160, box: "h-28 w-28 sm:h-40 sm:w-40" },
+  default: {
+    px: 128,
+    box: "h-24 w-24 sm:h-32 sm:w-32",
+    icon: "h-8 w-8 sm:h-10 sm:w-10",
+  },
+  large: {
+    px: 160,
+    box: "h-28 w-28 sm:h-40 sm:w-40 lg:h-32 lg:w-32 xl:h-40 xl:w-40",
+    icon: "h-8 w-8 sm:h-10 sm:w-10",
+  },
+  compact: { px: 56, box: "h-14 w-14", icon: "h-6 w-6" },
 };
-const { px, box } = sizes[size] ?? sizes.default;
+const { px, box, icon } = sizes[size] ?? sizes.default;
 
 // FontAwesome icon definitions are [width, height, ligatures, unicode, path],
 // so the icon can be inlined as static SVG without a React island.
@@ -73,7 +87,7 @@ const rootClass = forthcoming
           <svg
             aria-hidden="true"
             viewBox={`0 0 ${iconW} ${iconH}`}
-            class="h-8 w-8 sm:h-10 sm:w-10"
+            class={icon}
           >
             <path fill="currentColor" d={iconPath} />
           </svg>

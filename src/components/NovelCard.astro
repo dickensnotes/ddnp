@@ -1,20 +1,27 @@
 ---
 // Homepage card for one working notes edition (see src/data/novels.js).
 // The visual shell lives in ThumbnailCard.astro, shared with the teaching
-// activity cards. Published editions link to their notes page; forthcoming
-// editions render as a non-link card with the release quarter in the meta line.
+// activity cards. Published editions link to their notes page and show a large
+// manuscript thumbnail; forthcoming editions render as a compact, non-link card
+// with the release quarter in the meta line.
 import ThumbnailCard from "./ThumbnailCard.astro";
 
 const { novel } = Astro.props;
 const published = novel.status === "published";
+
+// Keep "Edition coming Q2 2027" on one line so the quarter never wraps away
+// from its year.
+const meta = published
+  ? novel.dates
+  : `${novel.dates} · <span class="whitespace-nowrap">Edition coming ${novel.release}</span>`;
 ---
 
 <ThumbnailCard
   href={published ? novel.href : undefined}
   img={novel.thumbnail}
   title={`<i>${novel.title}</i>`}
-  meta={published ? novel.dates : `${novel.dates} · Edition coming ${novel.release}`}
+  meta={meta}
   description={novel.description}
   variant={published ? "default" : "forthcoming"}
-  size="large"
+  size={published ? "large" : "compact"}
 />

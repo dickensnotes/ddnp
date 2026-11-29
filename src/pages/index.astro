@@ -15,11 +15,10 @@ import { novels } from "../data/novels.js";
 // re-read the link text — a redundant double-announcement.
 // See WCAG technique H67 and ThumbnailCard.astro for the full link structure.
 
-// Published editions first, then forthcoming. Array.prototype.sort is stable,
-// so each group keeps the chronological order from novels.js.
-const orderedNovels = [...novels].sort(
-  (a, b) => (a.status === "published" ? 0 : 1) - (b.status === "published" ? 0 : 1),
-);
+// Published and forthcoming editions are shown as separate sections; each
+// keeps the chronological order from novels.js.
+const published = novels.filter((novel) => novel.status === "published");
+const forthcoming = novels.filter((novel) => novel.status !== "published");
 ---
 
 <html lang="en">
@@ -59,7 +58,30 @@ const orderedNovels = [...novels].sort(
         </h2>
         <ul role="list" class="mt-6 grid grid-cols-1 gap-4 lg:grid-cols-2">
           {
-            orderedNovels.map((novel) => (
+            published.map((novel) => (
+              <li class="grid">
+                <NovelCard novel={novel} />
+              </li>
+            ))
+          }
+        </ul>
+      </section>
+      <section
+        aria-labelledby="forthcoming-heading"
+        class="mt-16 px-4 sm:px-6"
+      >
+        <h2
+          id="forthcoming-heading"
+          class="m-0 text-xl font-bold tracking-tight text-gray-900 sm:text-2xl"
+        >
+          Forthcoming Editions
+        </h2>
+        <ul
+          role="list"
+          class="mt-6 grid grid-cols-1 gap-4 md:grid-cols-2 xl:grid-cols-3"
+        >
+          {
+            forthcoming.map((novel) => (
               <li class="grid">
                 <NovelCard novel={novel} />
               </li>

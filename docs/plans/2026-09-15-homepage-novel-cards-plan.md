@@ -166,6 +166,16 @@ Tasks 1–7 were built on this branch on 2026-09-15 as the editor-review mockup.
 - [ ] Screen reader pass (heading outline, list count)
 - [ ] Full `pnpm run build` (includes the search index build) on the Vercel preview
 
+## Revisions
+
+**2026-09-23 (Scott):** Homepage thumbnails enlarged with a `size="large"` option on `ThumbnailCard` (112px on phones, 160px from `sm`). Release dates changed to quarters ("Q2 2027"), and the meta wording changed to "Edition coming …".
+
+**2026-11-29 (design review):**
+- **Two sections.** Published editions stay under "The Working Notes". Forthcoming editions move to a separate "Forthcoming Editions" section (`h2`) of compact cards: a 56px quill tile (`size="compact"`), one column on phones, two from `md`, three from `xl`. The "More about the forthcoming editions →" link sits under that section. This replaces the single sorted list from decision 6. Published editions still come first and each group stays chronological.
+- **Breakpoint-aware large thumbnails.** These drop to 128px at `lg` (1024–1279px), where the two-column published grid is narrowest, and return to 160px at `xl`. The text column at 1024px grows from 256px to 288px.
+- **Release phrase never splits.** "Edition coming Q2 2027" is wrapped in a `whitespace-nowrap` span in `NovelCard`. On narrow screens the whole phrase moves to a second line, which leaves the "·" separator at the end of the first line. That's a known minor wart.
+- **Review findings not yet acted on:** a phone layout with the description running full width under the thumbnail; consistent curly quotes and italic titles in the published descriptions (editors' copy); loading real Inter italics in `MainHead.astro` (site-wide, separate PR); an 8px left-edge mismatch with the header logo; and cleaner left edges for the *Bleak House* and *David Copperfield* crops.
+
 ## Out of scope / follow-ups
 
 - Nav dropdown layout for 10 editions (see Task 8).
