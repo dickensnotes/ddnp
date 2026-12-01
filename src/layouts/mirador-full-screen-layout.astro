@@ -3,26 +3,30 @@ import Header from "../components/Header.astro";
 import MainHead from "../components/MainHead.astro";
 import SkipLink from "../components/SkipLink.astro";
 
-const { title, description } = Astro.props;
+const { title, description, noindex = false } = Astro.props;
 ---
 
 <html class="h-full" lang="en">
   <head>
-    <MainHead title={title} description={description} />
+    <MainHead title={title} description={description} noindex={noindex} />
     <script>
       window.global = window;
     </script>
+    <!-- Google tag (gtag.js) -->
+    {/* No third-party scripts on unlisted (editor) pages: they could read the editor's GitHub token */}
+    {!noindex && (
+      <>
+        <script async src="https://www.googletagmanager.com/gtag/js?id=G-T6K5MX5Y23"></script>
+        <script is:inline>
+          window.dataLayer = window.dataLayer || [];
+          function gtag(){dataLayer.push(arguments);}
+          gtag('js', new Date());
+
+          gtag('config', 'G-T6K5MX5Y23');
+        </script>
+      </>
+    )}
   </head>
-
-  <!-- Google tag (gtag.js) -->
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-T6K5MX5Y23"></script>
-<script>
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
-
-  gtag('config', 'G-T6K5MX5Y23');
-</script>
 
   <body class="h-full">
     <SkipLink />

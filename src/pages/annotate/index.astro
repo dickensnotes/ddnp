@@ -1,0 +1,24 @@
+---
+import PageLayout from "../../layouts/page.astro";
+import { NOVELS } from "../../lib/novels.js";
+
+// Unlisted (not in the nav, noindex): pick a novel to open in the annotation editor.
+const content = {
+  title: "Annotation editor",
+  description: "Choose a novel to annotate in the Mirador Annotation Editor",
+  noindex: true,
+};
+---
+
+<PageLayout content={content}>
+  <p>
+    Choose a novel. Edits you save are drafts on the <strong>editor-drafts</strong> branch of the
+    dickens-annotations repository. They appear on this website only after they are reviewed and
+    merged into <code>main</code>.
+  </p>
+  <ul>
+    {NOVELS.map((novel) => (
+      <li><a href={`/annotate/${novel.slug}`}>{novel.title}</a></li>
+    ))}
+  </ul>
+</PageLayout>

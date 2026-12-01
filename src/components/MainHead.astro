@@ -13,12 +13,15 @@ const {
   twitterDescription = "The Dickens Notes project is an exploration of Charles Dickens's Working Notes",
   twitterImage = "https://www.dickensnotes.org/images/twitter_cards/Home-with-logo.jpg",
   twitterImageAlt = "Image of Dickens' Dream with Dickens Notes logo",
+  // Keep unlisted pages (the annotation editor) out of search engines
+  noindex = false,
 } = Astro.props;
 ---
 
 <meta charset="UTF-8" />
 <meta name="description" content={description} />
 <meta name="viewport" content="width=device-width" />
+{noindex && <meta name="robots" content="noindex, nofollow" />}
 <title>{title === SITE_NAME ? title : `${title} - ${SITE_NAME}`}</title>
 
 <link rel="preconnect" href="https://fonts.googleapis.com" />
