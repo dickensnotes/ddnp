@@ -1,0 +1,341 @@
+{
+  "@context": "http://iiif.io/api/presentation/2/context.json",
+  "@id": "/iiif/hard-times-preview/HardTimesTranscription/manifest.json",
+  "@type": "sc:Manifest",
+  "label": "Hard Times Transcription",
+  "viewingDirection": "left-to-right",
+  "rights": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+  "requiredStatement": {
+    "label": {
+      "en": [
+        "Attribution"
+      ]
+    },
+    "value": {
+      "en": [
+        "© Digital Dickens Notes Project (DDNP) 2023<br>Editorial annotations by Adam Grener.<br>Editorial content, including annotations, is licensed under a Creative Commons CC BY-NC-SA 4.0 License.<br>The Hard Times Working Notes are part of the novel manuscript, which is held by the Victoria and Albert Museum's National Art Library.<br>Manuscript images © Victoria and Albert Museum, London."
+      ]
+    }
+  },
+  "metadata": [
+    {
+      "label": {
+        "en": [
+          "MLA Citation: "
+        ]
+      },
+      "value": {
+        "en": [
+          "Dickens, Charles. '<i>Hard Times</i> Working Notes,' transcribed and edited by Adam Grener and Isabel Parker. <i>Digital Dickens Notes Project.</i> Anna Gibson and Adam Grener, dirs. 2023. Web. http://dickensnotes.com/notes/hard-times/mirador/<br>Editorial annotations are written by Adam Grener and can be cited by annotation number (e.g. HT.III.L4)."
+        ]
+      }
+    }
+  ],
+  "sequences": [
+    {
+      "@type": "sc:Sequence",
+      "canvases": [
+        {
+          "@id": "https://dickensnotes.github.io/dickens-annotations/canvas/img/derivatives/iiif/HardTimesTranscription/HTWNMems.json",
+          "@type": "sc:Canvas",
+          "label": "HT_WN_Mems",
+          "thumbnail": "/iiif/hard-times-preview/HardTimesTranscription/HTWNMems/thumbnail.jpg",
+          "height": 1875,
+          "width": 2500,
+          "images": [
+            {
+              "@id": "/iiif/hard-times-preview/HardTimesTranscription/HTWNMems/annotation/manuscript.json",
+              "@type": "oa:Annotation",
+              "motivation": "sc:painting",
+              "resource": {
+                "@id": "https://framemark.vam.ac.uk/collections/2012FG2678/full/full/0/default.jpg",
+                "@type": "dctypes:Image",
+                "label": "Manuscript (V&A, Forster MS 163, folio 1 recto)",
+                "format": "image/jpeg",
+                "width": 5440,
+                "height": 4080,
+                "service": {
+                  "@context": "http://iiif.io/api/image/2/context.json",
+                  "@id": "https://framemark.vam.ac.uk/collections/2012FG2678",
+                  "profile": "http://iiif.io/api/image/2/level1.json"
+                }
+              },
+              "on": "https://dickensnotes.github.io/dickens-annotations/canvas/img/derivatives/iiif/HardTimesTranscription/HTWNMems.json"
+            },
+            {
+              "@id": "/iiif/hard-times-preview/HardTimesTranscription/HTWNMems/annotation/6.json",
+              "@type": "oa:Annotation",
+              "motivation": "sc:painting",
+              "resource": {
+                "@id": "/iiif/hard-times-preview/HardTimesTranscription/HTWNMems/full/full/0/default.jpg",
+                "@type": "dctypes:Image",
+                "format": "image/jpeg",
+                "height": 1875,
+                "width": 2500,
+                "label": "Transcription"
+              },
+              "on": "https://dickensnotes.github.io/dickens-annotations/canvas/img/derivatives/iiif/HardTimesTranscription/HTWNMems.json"
+            }
+          ],
+          "otherContent": [
+            {
+              "@id": "https://dickensnotes.github.io/dickens-annotations/annotations/htwnmems-list.json",
+              "@type": "sc:AnnotationList",
+              "label": ""
+            }
+          ]
+        },
+        {
+          "@id": "https://dickensnotes.github.io/dickens-annotations/canvas/img/derivatives/iiif/HardTimesTranscription/HTWN01.json",
+          "@type": "sc:Canvas",
+          "label": "HT_WN_01",
+          "thumbnail": "/iiif/hard-times-preview/HardTimesTranscription/HTWN01/thumbnail.jpg",
+          "height": 1875,
+          "width": 2500,
+          "images": [
+            {
+              "@id": "/iiif/hard-times-preview/HardTimesTranscription/HTWN01/annotation/manuscript.json",
+              "@type": "oa:Annotation",
+              "motivation": "sc:painting",
+              "resource": {
+                "@id": "https://framemark.vam.ac.uk/collections/2012FG2679/full/full/0/default.jpg",
+                "@type": "dctypes:Image",
+                "label": "Manuscript (V&A, Forster MS 163, folio 2 recto)",
+                "format": "image/jpeg",
+                "width": 5440,
+                "height": 4080,
+                "service": {
+                  "@context": "http://iiif.io/api/image/2/context.json",
+                  "@id": "https://framemark.vam.ac.uk/collections/2012FG2679",
+                  "profile": "http://iiif.io/api/image/2/level1.json"
+                }
+              },
+              "on": "https://dickensnotes.github.io/dickens-annotations/canvas/img/derivatives/iiif/HardTimesTranscription/HTWN01.json"
+            },
+            {
+              "@id": "/iiif/hard-times-preview/HardTimesTranscription/HTWN01/annotation/1.json",
+              "@type": "oa:Annotation",
+              "motivation": "sc:painting",
+              "resource": {
+                "@id": "/iiif/hard-times-preview/HardTimesTranscription/HTWN01/full/full/0/default.jpg",
+                "@type": "dctypes:Image",
+                "format": "image/jpeg",
+                "height": 1875,
+                "width": 2500,
+                "label": "Transcription"
+              },
+              "on": "https://dickensnotes.github.io/dickens-annotations/canvas/img/derivatives/iiif/HardTimesTranscription/HTWN01.json"
+            }
+          ],
+          "otherContent": [
+            {
+              "@id": "https://dickensnotes.github.io/dickens-annotations/annotations/htwn01-list.json",
+              "@type": "sc:AnnotationList",
+              "label": ""
+            }
+          ]
+        },
+        {
+          "@id": "https://dickensnotes.github.io/dickens-annotations/canvas/img/derivatives/iiif/HardTimesTranscription/HTWN02.json",
+          "@type": "sc:Canvas",
+          "label": "HT_WN_02",
+          "thumbnail": "/iiif/hard-times-preview/HardTimesTranscription/HTWN02/thumbnail.jpg",
+          "height": 1875,
+          "width": 2500,
+          "images": [
+            {
+              "@id": "/iiif/hard-times-preview/HardTimesTranscription/HTWN02/annotation/manuscript.json",
+              "@type": "oa:Annotation",
+              "motivation": "sc:painting",
+              "resource": {
+                "@id": "https://framemark.vam.ac.uk/collections/2012FG2680/full/full/0/default.jpg",
+                "@type": "dctypes:Image",
+                "label": "Manuscript (V&A, Forster MS 163, folio 3 recto)",
+                "format": "image/jpeg",
+                "width": 5440,
+                "height": 4080,
+                "service": {
+                  "@context": "http://iiif.io/api/image/2/context.json",
+                  "@id": "https://framemark.vam.ac.uk/collections/2012FG2680",
+                  "profile": "http://iiif.io/api/image/2/level1.json"
+                }
+              },
+              "on": "https://dickensnotes.github.io/dickens-annotations/canvas/img/derivatives/iiif/HardTimesTranscription/HTWN02.json"
+            },
+            {
+              "@id": "/iiif/hard-times-preview/HardTimesTranscription/HTWN02/annotation/2.json",
+              "@type": "oa:Annotation",
+              "motivation": "sc:painting",
+              "resource": {
+                "@id": "/iiif/hard-times-preview/HardTimesTranscription/HTWN02/full/full/0/default.jpg",
+                "@type": "dctypes:Image",
+                "format": "image/jpeg",
+                "height": 1875,
+                "width": 2500,
+                "label": "Transcription"
+              },
+              "on": "https://dickensnotes.github.io/dickens-annotations/canvas/img/derivatives/iiif/HardTimesTranscription/HTWN02.json"
+            }
+          ],
+          "otherContent": [
+            {
+              "@id": "https://dickensnotes.github.io/dickens-annotations/annotations/htwn02-list.json",
+              "@type": "sc:AnnotationList",
+              "label": ""
+            }
+          ]
+        },
+        {
+          "@id": "https://dickensnotes.github.io/dickens-annotations/canvas/img/derivatives/iiif/HardTimesTranscription/HTWN03.json",
+          "@type": "sc:Canvas",
+          "label": "HT_WN_03",
+          "thumbnail": "/iiif/hard-times-preview/HardTimesTranscription/HTWN03/thumbnail.jpg",
+          "height": 1875,
+          "width": 2500,
+          "images": [
+            {
+              "@id": "/iiif/hard-times-preview/HardTimesTranscription/HTWN03/annotation/manuscript.json",
+              "@type": "oa:Annotation",
+              "motivation": "sc:painting",
+              "resource": {
+                "@id": "https://framemark.vam.ac.uk/collections/2012FG2694/full/full/0/default.jpg",
+                "@type": "dctypes:Image",
+                "label": "Manuscript (V&A, Forster MS 163, folio 4 recto)",
+                "format": "image/jpeg",
+                "width": 5440,
+                "height": 4080,
+                "service": {
+                  "@context": "http://iiif.io/api/image/2/context.json",
+                  "@id": "https://framemark.vam.ac.uk/collections/2012FG2694",
+                  "profile": "http://iiif.io/api/image/2/level1.json"
+                }
+              },
+              "on": "https://dickensnotes.github.io/dickens-annotations/canvas/img/derivatives/iiif/HardTimesTranscription/HTWN03.json"
+            },
+            {
+              "@id": "/iiif/hard-times-preview/HardTimesTranscription/HTWN03/annotation/3.json",
+              "@type": "oa:Annotation",
+              "motivation": "sc:painting",
+              "resource": {
+                "@id": "/iiif/hard-times-preview/HardTimesTranscription/HTWN03/full/full/0/default.jpg",
+                "@type": "dctypes:Image",
+                "format": "image/jpeg",
+                "height": 1875,
+                "width": 2500,
+                "label": "Transcription"
+              },
+              "on": "https://dickensnotes.github.io/dickens-annotations/canvas/img/derivatives/iiif/HardTimesTranscription/HTWN03.json"
+            }
+          ],
+          "otherContent": [
+            {
+              "@id": "https://dickensnotes.github.io/dickens-annotations/annotations/htwn03-list.json",
+              "@type": "sc:AnnotationList",
+              "label": ""
+            }
+          ]
+        },
+        {
+          "@id": "https://dickensnotes.github.io/dickens-annotations/canvas/img/derivatives/iiif/HardTimesTranscription/HTWN04.json",
+          "@type": "sc:Canvas",
+          "label": "HT_WN_04",
+          "thumbnail": "/iiif/hard-times-preview/HardTimesTranscription/HTWN04/thumbnail.jpg",
+          "height": 1875,
+          "width": 2500,
+          "images": [
+            {
+              "@id": "/iiif/hard-times-preview/HardTimesTranscription/HTWN04/annotation/manuscript.json",
+              "@type": "oa:Annotation",
+              "motivation": "sc:painting",
+              "resource": {
+                "@id": "https://framemark.vam.ac.uk/collections/2012FG2685/full/full/0/default.jpg",
+                "@type": "dctypes:Image",
+                "label": "Manuscript (V&A, Forster MS 163, folio 5 recto)",
+                "format": "image/jpeg",
+                "width": 5440,
+                "height": 4080,
+                "service": {
+                  "@context": "http://iiif.io/api/image/2/context.json",
+                  "@id": "https://framemark.vam.ac.uk/collections/2012FG2685",
+                  "profile": "http://iiif.io/api/image/2/level1.json"
+                }
+              },
+              "on": "https://dickensnotes.github.io/dickens-annotations/canvas/img/derivatives/iiif/HardTimesTranscription/HTWN04.json"
+            },
+            {
+              "@id": "/iiif/hard-times-preview/HardTimesTranscription/HTWN04/annotation/4.json",
+              "@type": "oa:Annotation",
+              "motivation": "sc:painting",
+              "resource": {
+                "@id": "/iiif/hard-times-preview/HardTimesTranscription/HTWN04/full/full/0/default.jpg",
+                "@type": "dctypes:Image",
+                "format": "image/jpeg",
+                "height": 1875,
+                "width": 2500,
+                "label": "Transcription"
+              },
+              "on": "https://dickensnotes.github.io/dickens-annotations/canvas/img/derivatives/iiif/HardTimesTranscription/HTWN04.json"
+            }
+          ],
+          "otherContent": [
+            {
+              "@id": "https://dickensnotes.github.io/dickens-annotations/annotations/htwn04-list.json",
+              "@type": "sc:AnnotationList",
+              "label": ""
+            }
+          ]
+        },
+        {
+          "@id": "https://dickensnotes.github.io/dickens-annotations/canvas/img/derivatives/iiif/HardTimesTranscription/HTWN05.json",
+          "@type": "sc:Canvas",
+          "label": "HT_WN_05",
+          "thumbnail": "/iiif/hard-times-preview/HardTimesTranscription/HTWN05/thumbnail.jpg",
+          "height": 1875,
+          "width": 2500,
+          "images": [
+            {
+              "@id": "/iiif/hard-times-preview/HardTimesTranscription/HTWN05/annotation/manuscript.json",
+              "@type": "oa:Annotation",
+              "motivation": "sc:painting",
+              "resource": {
+                "@id": "https://framemark.vam.ac.uk/collections/2012FG2684/full/full/0/default.jpg",
+                "@type": "dctypes:Image",
+                "label": "Manuscript (V&A, Forster MS 163, folio 6 recto)",
+                "format": "image/jpeg",
+                "width": 5440,
+                "height": 4080,
+                "service": {
+                  "@context": "http://iiif.io/api/image/2/context.json",
+                  "@id": "https://framemark.vam.ac.uk/collections/2012FG2684",
+                  "profile": "http://iiif.io/api/image/2/level1.json"
+                }
+              },
+              "on": "https://dickensnotes.github.io/dickens-annotations/canvas/img/derivatives/iiif/HardTimesTranscription/HTWN05.json"
+            },
+            {
+              "@id": "/iiif/hard-times-preview/HardTimesTranscription/HTWN05/annotation/5.json",
+              "@type": "oa:Annotation",
+              "motivation": "sc:painting",
+              "resource": {
+                "@id": "/iiif/hard-times-preview/HardTimesTranscription/HTWN05/full/full/0/default.jpg",
+                "@type": "dctypes:Image",
+                "format": "image/jpeg",
+                "height": 1875,
+                "width": 2500,
+                "label": "Transcription"
+              },
+              "on": "https://dickensnotes.github.io/dickens-annotations/canvas/img/derivatives/iiif/HardTimesTranscription/HTWN05.json"
+            }
+          ],
+          "otherContent": [
+            {
+              "@id": "https://dickensnotes.github.io/dickens-annotations/annotations/htwn05-list.json",
+              "@type": "sc:AnnotationList",
+              "label": ""
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
