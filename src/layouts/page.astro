@@ -9,17 +9,22 @@ const { content } = Astro.props;
 
 <html lang={content.lang || "en"}>
   <head>
-    <MainHead title={content.title} description={content.description} />
-    <script async src="https://www.googletagmanager.com/gtag/js?id=G-T6K5MX5Y23"
-    ></script><script>
-      window.dataLayer = window.dataLayer || [];
-      function gtag() {
-        dataLayer.push(arguments);
-      }
-      gtag("js", new Date());
+    <MainHead title={content.title} description={content.description} noindex={content.noindex} />
+    {/* No third-party scripts on unlisted (editor) pages: they could read the editor's GitHub token */}
+    {!content.noindex && (
+      <>
+        <script async src="https://www.googletagmanager.com/gtag/js?id=G-T6K5MX5Y23"
+        ></script><script is:inline>
+          window.dataLayer = window.dataLayer || [];
+          function gtag() {
+            dataLayer.push(arguments);
+          }
+          gtag("js", new Date());
 
-      gtag("config", "G-T6K5MX5Y23");
-    </script>
+          gtag("config", "G-T6K5MX5Y23");
+        </script>
+      </>
+    )}
   </head>
 
   <!-- Google tag (gtag.js) -->
