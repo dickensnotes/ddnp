@@ -2,10 +2,11 @@
  * Accessibility tests for Phase 1A: Skip navigation and main landmarks
  *
  * Tests run against the built dist/ output to verify what users actually receive.
- * Requires a current build: `pnpm run build` before running.
+ * Requires a current build: `pnpm run build` before running. Without dist/
+ * the whole file is skipped (with a note), so `pnpm test` still runs everywhere.
  */
 import { describe, it, expect, beforeAll } from 'vitest';
-import { readFileSync, readdirSync, statSync } from 'fs';
+import { existsSync, readFileSync, readdirSync, statSync } from 'fs';
 import { join } from 'path';
 import { parse } from 'node-html-parser';
 
@@ -33,6 +34,13 @@ function relativePath(fullPath, distDir) {
 const DIST_DIR = join(process.cwd(), 'dist');
 let htmlFiles = [];
 
+const HAS_BUILD = existsSync(DIST_DIR);
+if (!HAS_BUILD) {
+  console.warn('Skipping accessibility tests: no dist/ folder. Run `pnpm run build` first to check the built pages.');
+}
+// Every suite below checks built pages, so all of them skip without a build
+const describeBuilt = describe.skipIf(!HAS_BUILD);
+
 // Site name appended to page titles by src/components/MainHead.astro
 const SITE_NAME = 'Dickens Notes';
 
@@ -42,13 +50,14 @@ function getTitle(file) {
 }
 
 beforeAll(() => {
+  if (!HAS_BUILD) return;
   htmlFiles = getAllHtmlFiles(DIST_DIR).filter(
     (f) => !EXCLUDED_PAGES.some((excluded) => f.endsWith(excluded))
   );
   expect(htmlFiles.length).toBeGreaterThan(0);
 });
 
-describe('Skip navigation link', () => {
+describeBuilt('Skip navigation link', () => {
   it('every page has a skip link pointing to #main-content', () => {
     const missing = [];
     for (const file of htmlFiles) {
@@ -88,7 +97,7 @@ describe('Skip navigation link', () => {
   });
 });
 
-describe('Main landmark', () => {
+describeBuilt('Main landmark', () => {
   it('every page has a <main> element', () => {
     const missing = [];
     for (const file of htmlFiles) {
@@ -141,7 +150,7 @@ describe('Main landmark', () => {
   });
 });
 
-describe('Language attribute', () => {
+describeBuilt('Language attribute', () => {
   it('every page has a lang attribute on the <html> element', () => {
     const missing = [];
     for (const file of htmlFiles) {
@@ -156,7 +165,7 @@ describe('Language attribute', () => {
   });
 });
 
-describe('Image alt text', () => {
+describeBuilt('Image alt text', () => {
   it('logo image inside the nav link is decorative (alt="")', () => {
     // Logo is inside a link (#navlogo) that has sr-only text, so the image is decorative
     const wrong = [];
@@ -193,7 +202,7 @@ describe('Image alt text', () => {
   });
 });
 
-describe('Mobile menu ARIA', () => {
+describeBuilt('Mobile menu ARIA', () => {
   it('mobile menu button has aria-expanded="false" in initial HTML', () => {
     // JavaScript toggles this dynamically; the static HTML must set the initial state
     const wrong = [];
@@ -226,7 +235,7 @@ describe('Mobile menu ARIA', () => {
   });
 });
 
-describe('Page titles', () => {
+describeBuilt('Page titles', () => {
   it('every page has a non-empty <title>', () => {
     const missing = [];
     for (const file of htmlFiles) {
@@ -271,7 +280,7 @@ describe('Page titles', () => {
   });
 });
 
-describe('No placeholder links', () => {
+describeBuilt('No placeholder links', () => {
   it('no rendered <a> elements have href="#"', () => {
     const found = [];
     for (const file of htmlFiles) {
@@ -286,7 +295,7 @@ describe('No placeholder links', () => {
   });
 });
 
-describe('Page coverage', () => {
+describeBuilt('Page coverage', () => {
   it('at least 20 pages are included in the test run', () => {
     // Guards against the dist/ directory being empty or stale
     expect(htmlFiles.length).toBeGreaterThanOrEqual(20);
