@@ -1,0 +1,23 @@
+---
+import MiradorFullScreenLayout from "../../layouts/mirador-full-screen-layout.astro";
+import AnnotationEditor from "../../components/AnnotationEditor";
+import { NOVELS } from "../../lib/novels.js";
+
+// Unlisted editor pages for the Mirador Annotation Editor, one per novel.
+// Not linked from the nav, and noindex. Reads the published annotations plus
+// drafts on the editor-drafts branch of dickens-annotations, and saves drafts
+// there (with a GitHub token); never to the published annotations.
+export function getStaticPaths() {
+  return NOVELS.map((novel) => ({ params: { novel: novel.slug }, props: { novel } }));
+}
+
+const { novel } = Astro.props;
+---
+
+<MiradorFullScreenLayout
+  title={`Annotation editor: ${novel.title}`}
+  description={`Mirador Annotation Editor for ${novel.title}`}
+  noindex
+>
+  <AnnotationEditor client:only="react" novel={novel.slug} loadedManifest={novel.manifest} />
+</MiradorFullScreenLayout>
