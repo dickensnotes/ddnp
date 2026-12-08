@@ -7,14 +7,8 @@ import { join } from 'path';
 
 const INDEX_PATH = './public/assets/javascript/search-data.json';
 
-// Annotations come from the remote IIIF API, so they can't be derived locally.
-// These are a deliberate snapshot: update them when annotations are added upstream.
-const EXPECTED_ANNOTATIONS = {
-  'Annotations: Bleak House': 193,
-  'Annotations: David Copperfield': 202,
-  'Annotations: Hard Times': 105,
-  'Annotations: Little Dorrit': 541,
-};
+// Annotations come from the remote IIIF API and change whenever editor drafts
+// are published, so they are checked for presence and shape, not exact counts.
 
 // Working Notes and Site Content are derived from the same local sources the
 // index builder reads, so adding a page or transcription doesn't break the tests.
@@ -34,8 +28,17 @@ const EXPECTED_WORKING_NOTES = Object.fromEntries(
 const EXPECTED_SITE_CONTENT = countMdxPages();
 
 const sum = (counts) => Object.values(counts).reduce((a, b) => a + b, 0);
-const EXPECTED_TOTAL =
-  sum(EXPECTED_ANNOTATIONS) + sum(EXPECTED_WORKING_NOTES) + EXPECTED_SITE_CONTENT;
+
+// The index is committed (the dev server serves it) and rebuilt on deploy, so
+// a count mismatch against local sources usually means it is out of date.
+const STALE =
+  'search-data.json is out of date with textfiles/ or src/pages/: run `pnpm run build:index` and commit it';
+
+const KNOWN_TYPES = new Set([
+  ...NOVELS.map((novel) => `Annotations: ${novel}`),
+  ...Object.keys(EXPECTED_WORKING_NOTES),
+  'Site Content',
+]);
 
 describe('Search Index Build', () => {
   let indexData;
@@ -54,23 +57,27 @@ describe('Search Index Build', () => {
     expect(typeof indexData.index).toBe('object');
   });
 
-  it('should contain one document per annotation, Working Note, and MDX page', () => {
-    const docCount = Object.keys(indexData.docs).length;
-    expect(docCount).toBe(EXPECTED_TOTAL);
+  it('should contain only annotations, Working Notes, and site pages of published novels', () => {
+    const unknown = [...new Set(Object.values(indexData.docs).map((doc) => doc.type))].filter(
+      (type) => !KNOWN_TYPES.has(type)
+    );
+    expect(unknown, `Unexpected document types: ${unknown.join(', ')}`).toHaveLength(0);
   });
 
-  it('should contain the expected number of annotations', () => {
-    const annotations = Object.values(indexData.docs).filter(doc =>
-      doc.type.startsWith('Annotations:')
-    );
-    expect(annotations.length).toBe(sum(EXPECTED_ANNOTATIONS));
+  it('should contain annotations for every published novel', () => {
+    for (const novel of NOVELS) {
+      const count = Object.values(indexData.docs).filter(
+        (doc) => doc.type === `Annotations: ${novel}`
+      ).length;
+      expect(count, `No annotations indexed for ${novel}`).toBeGreaterThan(0);
+    }
   });
 
   it('should contain one Working Notes document per text file in textfiles/', () => {
     const workingNotes = Object.values(indexData.docs).filter(doc =>
       doc.type.startsWith('Working Notes:')
     );
-    expect(workingNotes.length).toBe(sum(EXPECTED_WORKING_NOTES));
+    expect(workingNotes.length, STALE).toBe(sum(EXPECTED_WORKING_NOTES));
   });
 
   it('should contain one Site Content document per MDX page in src/pages/', () => {
@@ -78,7 +85,7 @@ describe('Search Index Build', () => {
       doc.type === 'Site Content'
     );
     expect(EXPECTED_SITE_CONTENT).toBeGreaterThan(0);
-    expect(siteContent.length).toBe(EXPECTED_SITE_CONTENT);
+    expect(siteContent.length, STALE).toBe(EXPECTED_SITE_CONTENT);
   });
 
   it('should have all required fields on each document', () => {
@@ -124,9 +131,8 @@ describe('Search Index Build', () => {
     });
   });
 
-  it('should have correct breakdown by novel', () => {
+  it('should have the right count for each novel\'s Working Notes and for site pages', () => {
     const expectedCounts = {
-      ...EXPECTED_ANNOTATIONS,
       ...EXPECTED_WORKING_NOTES,
       'Site Content': EXPECTED_SITE_CONTENT,
     };
@@ -137,7 +143,7 @@ describe('Search Index Build', () => {
     });
 
     Object.entries(expectedCounts).forEach(([type, expectedCount]) => {
-      expect(actualCounts[type]).toBe(expectedCount);
+      expect(actualCounts[type], `${type}: ${STALE}`).toBe(expectedCount);
     });
   });
 });
