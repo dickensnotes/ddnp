@@ -9,7 +9,9 @@ function classNames(...classes) {
   return classes.filter(Boolean).join(" ");
 }
 
-export default function NavPopover({ title, options = [] }) {
+// alignRight: from md up, line the panel up with the button's right edge instead
+// of centering it, so the last menu's panel doesn't run off the screen.
+export default function NavPopover({ title, options = [], alignRight = false }) {
   return (
     <Popover className="relative">
       {({ open }) => (
@@ -38,7 +40,12 @@ export default function NavPopover({ title, options = [] }) {
             leaveFrom="opacity-100 translate-y-0"
             leaveTo="opacity-0 translate-y-1"
           >
-            <Popover.Panel className="absolute z-20 left-1/2 transform -translate-x-1/2 mt-3 px-2 w-screen max-w-md sm:px-0 bg-white/100">
+            <Popover.Panel
+              className={classNames(
+                "absolute z-20 left-1/2 transform -translate-x-1/2 mt-3 px-2 w-screen max-w-md sm:px-0 bg-white/100",
+                alignRight && "md:left-auto md:right-0 md:translate-x-0"
+              )}
+            >
               <div className="rounded-lg shadow-lg ring-1 ring-black ring-opacity-5 overflow-hidden">
                 <div className="relative grid gap-6 px-5 py-6 sm:gap-8 sm:p-8">
                   {options && options.length > 0 && options.map((item) => (
