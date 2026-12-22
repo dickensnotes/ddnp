@@ -40,21 +40,24 @@ export default function Pagination({ currentPage, totalPages, onPageChange }) {
     }
   };
 
+  // Below sm, Previous/Next shrink to arrows (the aria-labels still name them)
+  // so the whole row fits a phone screen; flex-wrap covers narrower ones.
   return (
-    <nav className="flex items-center justify-center gap-2 mt-8" aria-label="Pagination">
+    <nav className="flex flex-wrap items-center justify-center gap-1 sm:gap-2 mt-8" aria-label="Pagination">
       <button
         onClick={handlePrevious}
         disabled={currentPage === 1}
-        className="px-4 py-2 border border-gray-300 rounded-md hover:bg-gray-50 disabled:opacity-50 disabled:cursor-not-allowed transition-colors"
+        className="px-2.5 sm:px-4 py-2 border border-gray-300 rounded-md hover:bg-gray-50 disabled:opacity-50 disabled:cursor-not-allowed transition-colors"
         aria-label="Previous page"
       >
-        Previous
+        <span className="sm:hidden" aria-hidden="true">‹</span>
+        <span className="hidden sm:inline">Previous</span>
       </button>
 
       {pages.map((page, index) => {
         if (page === '...') {
           return (
-            <span key={`ellipsis-${index}`} className="px-2 text-gray-500">
+            <span key={`ellipsis-${index}`} className="px-1 sm:px-2 text-gray-500">
               ...
             </span>
           );
@@ -66,7 +69,7 @@ export default function Pagination({ currentPage, totalPages, onPageChange }) {
           <button
             key={page}
             onClick={() => onPageChange(page)}
-            className={`px-4 py-2 border rounded-md transition-colors ${
+            className={`px-2.5 sm:px-4 py-2 border rounded-md transition-colors ${
               isCurrentPage
                 ? 'bg-ddnpblue text-white border-ddnpblue'
                 : 'border-gray-300 hover:bg-gray-50'
@@ -82,10 +85,11 @@ export default function Pagination({ currentPage, totalPages, onPageChange }) {
       <button
         onClick={handleNext}
         disabled={currentPage === totalPages}
-        className="px-4 py-2 border border-gray-300 rounded-md hover:bg-gray-50 disabled:opacity-50 disabled:cursor-not-allowed transition-colors"
+        className="px-2.5 sm:px-4 py-2 border border-gray-300 rounded-md hover:bg-gray-50 disabled:opacity-50 disabled:cursor-not-allowed transition-colors"
         aria-label="Next page"
       >
-        Next
+        <span className="sm:hidden" aria-hidden="true">›</span>
+        <span className="hidden sm:inline">Next</span>
       </button>
     </nav>
   );

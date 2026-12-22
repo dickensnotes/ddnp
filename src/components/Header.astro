@@ -202,11 +202,16 @@ const links = [
         </div>
         <div
           id="menu"
-          class="flex flex-col sm:flex-row gap-x-8 gap-y-4 sm:ml-10 text-center sm:text-left sm:pb-0"
+          class="flex flex-col sm:flex-row gap-x-8 md:gap-x-4 lg:gap-x-8 gap-y-4 sm:ml-10 md:ml-4 lg:ml-10 text-center sm:text-left sm:pb-0"
         >
           {
-            links.map(({ text, options }) => (
-              <NavPopover title={text} options={options} client:load />
+            links.map(({ text, options }, index) => (
+              <NavPopover
+                title={text}
+                options={options}
+                alignRight={index === links.length - 1}
+                client:load
+              />
             ))
           }
           <a
@@ -226,7 +231,9 @@ const links = [
   </div>
 
   <style>
-    @media (max-width: 768px) {
+    /* Stop just below Tailwind's md breakpoint (768px): from md up the menu
+       button is hidden, so the menu itself has to be visible there. */
+    @media (max-width: 767.98px) {
       header:not(.open) :is(#menu) {
         @apply hidden;
       }
